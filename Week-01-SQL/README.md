@@ -1,87 +1,197 @@
-# Week 1 – SQL (NYC Taxi Analysis)
+# Week 01 – SQL | Data Engineering
 
-**Program:** Celebal Technologies CLE learning roadmap  **Tools:** VS Code, MySQL 8  
-**Topics covered:** SELECT, filters, joins, GROUP BY, CTEs, window functions, query execution order  
-**Deliverable:** 10+ SQL queries including window functions → **14 queries in this repo**
+**Learning Program:** Celebal Technologies – CLE  
+**Topic:** SQL  
+**Tools:** MySQL 8, MySQL Workbench, VS Code, Python  
+**Dataset:** NYC Yellow Taxi Trip Records (January–March 2024)
 
-## Dataset
-[NYC TLC Yellow Taxi Trip Records](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) (January–March 2024, 3 monthly files) plus the Taxi Zone Lookup table.
+---
 
-| Table | Rows | Description |
-|-------|------|-------------|
-| `trips` | ~1.5M (500k per month sample) | One row per taxi trip: times, distance, fare, tip, pickup/dropoff zone |
-| `taxi_zones` | 265 | Zone id → borough and zone name |
-| `payment_types` | 7 | Payment code → description |
+## 1. Overview
 
-## Project structure
-```
-week1-sql/
+This week focuses on building SQL fundamentals through hands-on practice using the NYC Yellow Taxi dataset.
+
+The project involves loading taxi trip data into MySQL, performing data validation, writing SQL queries, and applying window functions to analyse trip and revenue information.
+
+## 2. Learning Objectives
+
+- Understand SQL query execution and logical query order.
+- Retrieve and filter data using SELECT and WHERE.
+- Perform joins between relational tables.
+- Aggregate data using GROUP BY and HAVING.
+- Use Common Table Expressions (CTEs).
+- Apply SQL window functions.
+- Analyse real-world taxi trip data.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| MySQL 8 | Relational database |
+| MySQL Workbench | SQL execution and database management |
+| VS Code | Code editing |
+| Python | Dataset loading |
+| Pandas | Data processing |
+| PyArrow | Parquet file handling |
+
+## 4. Dataset Information
+
+**NYC Yellow Taxi Trip Records – 2024**
+
+Source: [NYC Taxi & Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
+
+Monthly datasets:
+- January 2024
+- February 2024
+- March 2024
+
+Additional dataset:
+- Taxi Zone Lookup – `taxi_zone_lookup.csv`
+
+The project processes approximately 1.5 million trip records by default (500,000 records per month) and supports loading the full datasets.
+
+## 5. Project Structure
+
+```text
+Week-01-SQL/
+│
+├── README.md
+├── requirements.txt
+├── .env.example
+├── .gitignore
+│
+├── data/
+│   └── (NYC Taxi dataset files)
+│
+├── scripts/
+│   └── load_data.py
+│
 ├── sql/
-│   ├── 00_schema.sql          # database + tables
-│   ├── 01_data_checks.sql     # verify the load
-│   ├── 02_basic_queries.sql   # Q1–Q10 filters, joins, GROUP BY, CTEs
-│   └── 03_window_queries.sql  # Q11–Q14 RANK, running total, top-N, LAG
-├── scripts/load_data.py       # loads parquet + csv into MySQL
-├── screenshots/               # proof of query results
-├── data/                      # downloaded files (git-ignored)
-└── requirements.txt
+│   ├── 00_schema.sql
+│   ├── 01_data_checks.sql
+│   ├── 02_basic_queries.sql
+│   └── 03_window_queries.sql
+│
+└── screenshots/
+    └── (Query execution screenshots)
 ```
 
-## How to run
-1. Install **MySQL 8** and **VS Code** (with the *MySQL* / *SQLTools* extension).
-2. Put into `data/` the files `yellow_tripdata_2024-01/02/03.parquet`, plus:
-   - `taxi_zone_lookup.csv` – https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv
-3. Create the tables:
-   ```bash
-   mysql -u root -p < sql/00_schema.sql
-   ```
-4. Create `.env` in the repo root from `.env.example` (put your MySQL password there).
-5. Load the data:
-   ```bash
-   pip install -r requirements.txt
-   python scripts/load_data.py --trips data/yellow_tripdata_2024-01.parquet data/yellow_tripdata_2024-02.parquet data/yellow_tripdata_2024-03.parquet --zones data/taxi_zone_lookup.csv
-   ```
-6. Verify, then run the queries:
-   ```bash
-   mysql -u root -p < sql/01_data_checks.sql
-   mysql -u root -p < sql/02_basic_queries.sql
-   mysql -u root -p < sql/03_window_queries.sql
-   ```
+## 6. Implementation Tasks
 
-## Task checklist
-| Task | Requirement | Status | Where |
-|------|-------------|--------|-------|
-| 1.1.1 | Install MySQL + VS Code, load NYC Taxi data | ✅ | `scripts/load_data.py`, `sql/00_schema.sql` |
-| 1.1.2 | 10 queries: filters, joins, GROUP BY, CTEs | ✅ | `sql/02_basic_queries.sql` |
-| 1.1.3 | 3 window queries: rank, running total, top-N per group | ✅ | `sql/03_window_queries.sql` |
+### Task 1.1.1 – Database Setup and Data Loading
 
-## Query index
-| # | Business question | Concepts |
-|---|-------------------|----------|
-| Q1 | Which trips are long and expensive? | WHERE, AND |
-| Q2 | Tipped trips in one week with 2–4 passengers | date range, IN |
-| Q3 | Trips and revenue per payment method | LEFT JOIN, GROUP BY |
-| Q4 | Top 10 busiest pickup zones | JOIN, GROUP BY, LIMIT |
-| Q5 | Borough-to-borough trip flows | double JOIN |
-| Q6 | Demand and tips by hour | HAVING |
-| Q7 | Average tip % by borough | JOIN, derived metric |
-| Q8 | Days with above-average revenue | chained CTEs |
-| Q9 | Classify zones by trip length | CTE, CASE |
-| Q10 | Airport share of trips by hour | CTE, conditional aggregation |
-| Q11 | Rank zones by revenue and trips | RANK, DENSE_RANK |
-| Q12 | Running total and 7-day rolling average | SUM() OVER, frames |
-| Q13 | Top 3 zones per borough | ROW_NUMBER, PARTITION BY |
-| Q14 | Day-over-day revenue change (bonus) | LAG |
+- Install and configure MySQL 8.
+- Create the `nyc_taxi` database.
+- Create the required database tables.
+- Load January, February and March 2024 taxi trip data.
+- Load the Taxi Zone Lookup dataset.
+- Validate the imported records.
 
-## What I learned
-- **SQL logical execution order:** `FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → window functions → ORDER BY → LIMIT`. This is why `WHERE` cannot use aliases or aggregates, while `HAVING` can filter groups.
-- **WHERE vs HAVING:** WHERE filters rows before grouping; HAVING filters groups after aggregation.
-- **Joins:** INNER JOIN keeps matches only; LEFT JOIN keeps all left rows. One lookup table can be joined twice (pickup and dropoff zone).
-- **CTEs** make multi-step logic readable and can be chained instead of nesting subqueries.
-- **Window functions** calculate across related rows without collapsing them: `RANK` vs `DENSE_RANK` vs `ROW_NUMBER`, running totals with `ROWS BETWEEN`, `LAG` for previous-row comparison.
-- **Top-N per group** needs a window function inside a CTE, then a filter on its rank.
-- **Real data is dirty:** zero distances, negative fares and out-of-range dates appear in the raw data, so queries filter them out explicitly.
-- **Performance:** range filters on indexed date columns (`>= … AND < …`) are better than wrapping the column in `DATE()`.
+### Task 1.1.2 – SQL Query Practice
 
-## Sample output
-Add screenshots of query results to `screenshots/` and link them here, e.g. `![Q4](screenshots/q4_top_zones.png)`.
+Implemented 10 basic SQL queries covering:
+
+| Query | Concepts |
+|---|---|
+| Q1–Q2 | Filtering |
+| Q3–Q5 | Joins and GROUP BY |
+| Q6–Q7 | HAVING |
+| Q8–Q10 | Common Table Expressions (CTEs) |
+
+### Task 1.1.3 – Window Functions
+
+Implemented the following window function queries:
+
+| Query | Concept | Description |
+|---|---|---|
+| Q11 | RANK() | Ranking based on revenue |
+| Q12 | Running Total | Cumulative revenue calculation |
+| Q13 | ROW_NUMBER() | Top 3 records per borough |
+| Q14 | LAG() | Previous-row comparison (Bonus) |
+
+## 7. How to Run the Project
+
+### Prerequisites
+
+- MySQL Server 8
+- Python
+- VS Code
+- Required Python packages
+
+### Step 1: Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 2: Configure environment variables
+
+Copy `.env.example` to `.env` and configure your MySQL credentials.
+
+### Step 3: Create database tables
+
+```bash
+mysql -u root -p < sql/00_schema.sql
+```
+
+### Step 4: Load NYC Taxi data
+
+```bash
+python scripts/load_data.py --trips data/yellow_tripdata_2024-01.parquet data/yellow_tripdata_2024-02.parquet data/yellow_tripdata_2024-03.parquet --zones data/taxi_zone_lookup.csv
+```
+
+The default configuration loads up to 500,000 records per month.
+
+To load all available records:
+
+```bash
+python scripts/load_data.py --trips data/yellow_tripdata_2024-01.parquet data/yellow_tripdata_2024-02.parquet data/yellow_tripdata_2024-03.parquet --zones data/taxi_zone_lookup.csv --limit 0
+```
+
+### Step 5: Validate the data
+
+Execute:
+
+```text
+sql/01_data_checks.sql
+```
+
+Verify the trip record count, zone records and date ranges.
+
+### Step 6: Execute SQL queries
+
+Run the following SQL files in MySQL Workbench:
+
+- `sql/02_basic_queries.sql`
+- `sql/03_window_queries.sql`
+
+Execute queries individually and inspect their results.
+
+## 8. Expected Results
+
+- MySQL database containing NYC Taxi trip records.
+- Taxi Zone Lookup table.
+- Data validation results.
+- 10 basic SQL queries.
+- 3 SQL window function queries.
+- 1 bonus LAG() query.
+- Screenshots documenting query execution.
+
+## 9. Key Learnings
+
+- Working with real-world structured datasets.
+- Creating and managing relational database tables.
+- Importing and validating large datasets.
+- Writing SQL queries for data analysis.
+- Understanding joins, aggregations and CTEs.
+- Applying window functions to analytical problems.
+
+## 10. Learning Outcome
+
+Developed practical SQL and database management skills by working with real-world NYC Taxi trip data and implementing filtering, joins, aggregations, CTEs and window functions as part of the Celebal Technologies CLE Data Engineering Learning Program.
+
+---
+
+**Program:** Celebal Technologies – CLE  
+**Week:** 01  
+**Domain:** Data Engineering
