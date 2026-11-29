@@ -1,0 +1,10 @@
+.env
+*.csv
+*.parquet
+raw_dataset/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
