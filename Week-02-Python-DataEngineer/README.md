@@ -249,4 +249,3 @@ Before importing the job, replace the notebook paths with your own workspace pat
 
 **Akanksha Muthe**
 Celebal Technologies – CLE Learning Journey
-GitHub: _add your profile link_
