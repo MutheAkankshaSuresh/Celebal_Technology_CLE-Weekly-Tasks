@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nyc-taxi-pipeline"
+version = "0.1.0"
+description = "Refactored, tested NYC Taxi cleaning pipeline (Celebal CLE Week 4)"
+requires-python = ">=3.10"
+dependencies = ["pandas", "pyarrow", "python-dotenv"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------- Ruff: linting + formatting ----------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W = pycodestyle, F = pyflakes, I = import order, UP = modern syntax,
+# B = bugbear, N = naming, SIM = simplify, ANN = require type hints
+select = ["E", "W", "F", "I", "UP", "B", "N", "SIM", "ANN"]
+
+# ---------- Pytest ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
