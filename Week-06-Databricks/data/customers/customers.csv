@@ -1,0 +1,156 @@
+customer_id,name,email,city,signup_date
+1, Sneha Patil ,sneha1@example.com,DELHI,2026-01-24
+2,Pooja Sharma,,  Ahmedabad ,2024-08-11
+3,Pooja Joshi,pooja3@example.com,  Kolkata ,2025-08-26
+4,ananya reddy,ananya4@example.com,bengaluru,2026-02-20
+5,sneha mehta,sneha5@example.com,bengaluru,2026-01-17
+6,Karan Sharma,karan6@example.com,kolkata,2025-09-25
+7,Aditya Sharma,aditya7@example.com,PUNE,2024-03-22
+8,Karan Kulkarni,karan8@example.com,chennai,2024-12-29
+9,Rohan Gupta,rohan9@example.com,NASHIK,2025-01-23
+10,Pooja Joshi,pooja10@example.com,Bengaluru,2024-02-02
+11,Rohan Joshi,rohan11@example.com,ahmedabad,2025-05-26
+12,Siddharth Deshmukh,siddharth12@example.com,DELHI,2025-07-28
+13,neha gupta,neha13@example.com,hyderabad,2024-05-21
+14,Diya Sharma,diya14@example.com,NASHIK,2025-03-08
+15,kavya iyer,kavya15@example.com,kolkata,2024-01-12
+16,Pooja Kulkarni,pooja16@example.com,Bengaluru,2024-06-10
+17,Kabir Singh,kabir17@example.com,Nashik,2024-11-01
+18,Aditya Deshmukh,aditya18@example.com,BENGALURU,2026-03-08
+19,Kavya Mehta,kavya19@example.com,Chennai,2025-01-06
+20, Meera Joshi ,meera20@example.com,PUNE,2024-03-21
+21,riya sharma,riya21@example.com,KOLKATA,2025-05-01
+22,Yash Gupta,yash22@example.com,HYDERABAD,2026-02-12
+23, Meera Reddy ,meera23@example.com,  Bengaluru ,2025-04-07
+24,isha sharma,isha24@example.com,Bengaluru,2024-08-23
+25,Diya Joshi,diya25@example.com,Mumbai,2024-03-13
+26,Riya Joshi,riya26@example.com,KOLKATA,2025-08-07
+27,Riya Reddy,riya27@example.com,Nagpur,2025-03-17
+28,diya sharma,diya28@example.com,  Pune ,2024-04-21
+29,siddharth deshmukh,siddharth29@example.com,HYDERABAD,2024-09-12
+30,pooja sharma,pooja30@example.com,Pune,2026-02-10
+31,Riya Iyer,riya31@example.com,  Nagpur ,2024-06-17
+32,Kabir Iyer,kabir32@example.com,  Delhi ,2026-01-18
+33,Riya Deshmukh,riya33@example.com,nagpur,2024-02-29
+34, Arjun Patil ,arjun34@example.com,  Pune ,2025-06-27
+35,Yash Sharma,yash35@example.com,Nashik,2025-11-22
+36,Harsh Joshi,harsh36@example.com,Ahmedabad,2025-03-05
+37, Arjun Kulkarni ,arjun37@example.com,nagpur,2025-02-09
+38,meera iyer,Meera38at gmail.com,Bengaluru,2025-07-30
+39,Aditya Singh,aditya39@example.com,DELHI,2024-03-11
+40,Ananya Iyer,ananya40@example.com,kolkata,2025-10-31
+41,pooja kulkarni,pooja41@example.com,MUMBAI,2024-04-19
+42,Meera Gupta,meera42@example.com,nagpur,2025-10-11
+43, Kabir Patil ,kabir43@example.com,  Mumbai ,2024-02-15
+44,vivaan kulkarni,vivaan44@example.com,  Nashik ,2025-03-13
+45,vivaan singh,vivaan45@example.com,pune,2024-05-31
+46, Priya Patil ,priya46@example.com,BENGALURU,2025-11-13
+47,Pooja Reddy,pooja47@example.com,AHMEDABAD,2024-08-30
+48,Ananya Reddy,ananya48@example.com,PUNE,2024-12-06
+49,Isha Kulkarni,isha49@example.com,Nashik,2024-02-09
+50, Siddharth Mehta ,siddharth50@example.com,DELHI,2025-11-06
+51,Arjun Kulkarni,arjun51@example.com,mumbai,2025-06-05
+52, Pooja Mehta ,pooja52@example.com,Pune,2024-09-24
+53,Kabir Patil,kabir53@example.com,  Mumbai ,2024-11-17
+54,Sneha Reddy,sneha54@example.com,AHMEDABAD,2025-12-26
+55,Pooja Joshi,pooja55@example.com,  Bengaluru ,2025-11-11
+56,Sneha Kulkarni,sneha56@example.com,kolkata,2024-11-30
+57,Vivaan Joshi,vivaan57@example.com,  Hyderabad ,2024-06-27
+58,Pooja Patil,pooja58@example.com,delhi,2025-08-16
+59, Siddharth Iyer ,siddharth59@example.com,  Nagpur ,2026-01-23
+60,Rohan Kulkarni,rohan60@example.com,kolkata,2026-02-08
+61,Aditya Deshmukh,aditya61@example.com,Pune,2025-05-01
+62,Siddharth Reddy,siddharth62@example.com,AHMEDABAD,2025-01-28
+63,aarav sharma,aarav63@example.com,HYDERABAD,2025-12-13
+64,Isha Sharma,isha64@example.com,CHENNAI,2025-11-14
+65,arjun iyer,arjun65@example.com,  Ahmedabad ,2025-07-15
+66,Riya Iyer,riya66@example.com,DELHI,2024-10-10
+67,Isha Kulkarni,isha67@example.com,Chennai,2024-08-28
+68, Pooja Sharma ,pooja68@example.com,NASHIK,2025-12-11
+69,Aditya Sharma,aditya69@example.com,  Hyderabad ,2025-04-22
+70,Neha Reddy,neha70@example.com,Ahmedabad,2026-02-22
+71,Priya Kulkarni,priya71@example.com,  Hyderabad ,2026-01-22
+72,Isha Iyer,isha72@example.com,nagpur,2024-01-30
+73, Karan Deshmukh ,karan73@example.com,CHENNAI,2025-06-30
+74, Karan Gupta ,karan74@example.com,Ahmedabad,2025-03-14
+75,Siddharth Deshmukh,siddharth75@example.com,pune,2024-08-04
+76, Karan Kulkarni ,karan76@example.com,hyderabad,2025-04-26
+77,pooja patil,pooja77@example.com,BENGALURU,2026-03-10
+78, Aarav Joshi ,aarav78@example.com,Nagpur,2024-09-01
+79,Sneha Gupta,sneha79@example.com,  Nagpur ,2026-02-24
+80,Sneha Deshmukh,sneha80@example.com,Delhi,2024-11-15
+81,Karan Reddy,karan81@example.com,Nagpur,2025-10-04
+82,meera gupta,meera82@example.com,Mumbai,2025-03-14
+83,Arjun Patil,arjun83@example.com,  Hyderabad ,2025-01-05
+84,Vivaan Reddy,vivaan84@example.com,nashik,2025-07-05
+85,Harsh Kulkarni,harsh85@example.com,BENGALURU,2024-03-29
+86,siddharth gupta,siddharth86@example.com,  Ahmedabad ,2025-05-21
+87,Aditya Mehta,aditya87@example.com,delhi,2025-09-02
+88,Aarav Singh,aarav88@example.com,Nagpur,2025-02-20
+89,Riya Iyer,riya89@example.com,Chennai,2024-08-14
+90,Harsh Mehta,harsh90@example.com,chennai,2026-02-02
+91, Siddharth Kulkarni ,siddharth91@example.com,delhi,2026-01-08
+92,Sneha Singh,sneha92@example.com,NASHIK,2025-05-10
+93,yash gupta,yash93@example.com,Delhi,2024-10-30
+94,Aarav Singh,,nashik,2025-07-20
+95,Riya Sharma,riya95@example.com,pune,2025-03-27
+96,Kabir Iyer,kabir96@example.com,Mumbai,2024-03-16
+97, Vivaan Deshmukh ,vivaan97@example.com,ahmedabad,2024-09-11
+98,Neha Gupta,neha98@example.com,AHMEDABAD,2025-01-24
+99, Harsh Reddy ,harsh99@example.com,Delhi,2026-01-27
+100,aditya joshi,aditya100@example.com,Delhi,2024-06-26
+101,Neha Iyer,neha101@example.com,  Ahmedabad ,2024-08-25
+102,Siddharth Sharma,siddharth102@example.com,nagpur,2025-10-02
+103,aditya reddy,aditya103@example.com,MUMBAI,2024-09-29
+104,Ananya Kulkarni,ananya104@example.com,ahmedabad,2025-04-24
+105, Kabir Singh ,kabir105@example.com,  Kolkata ,2025-09-04
+106,Neha Mehta,,ahmedabad,2025-11-21
+107,Aarav Kulkarni,aarav107@example.com,Ahmedabad,2024-06-28
+108,Kabir Deshmukh,kabir108@example.com,  Ahmedabad ,2025-05-18
+109,Neha Mehta,neha109@example.com,Bengaluru,2024-12-03
+110,Karan Singh,karan110@example.com,  Pune ,2024-09-15
+111,Karan Singh,karan111@example.com,  Pune ,2024-07-11
+112,Riya Iyer,riya112@example.com,PUNE,2024-05-14
+113,Riya Sharma,riya113@example.com,PUNE,2024-11-14
+114,Rohan Joshi,rohan114@example.com,  Mumbai ,2025-10-25
+115,Meera Singh,meera115@example.com,  Delhi ,2025-04-28
+116,Karan Joshi,karan116@example.com,AHMEDABAD,2024-10-09
+117,Arjun Singh,arjun117@example.com,Delhi,2024-11-01
+118,Riya Deshmukh,riya118@example.com,  Chennai ,2025-07-19
+119,Arjun Joshi,arjun119@example.com,  Nagpur ,2026-03-05
+120, Riya Reddy ,riya120@example.com,HYDERABAD,2024-02-07
+121, Harsh Mehta ,harsh121@example.com,  Mumbai ,2025-04-12
+122,Vivaan Reddy,vivaan122@example.com,Nashik,2024-09-28
+123,Rohan Mehta,rohan123@example.com,  Kolkata ,2025-10-03
+124,Pooja Patil,pooja124@example.com,Ahmedabad,2025-12-01
+125,rohan reddy,rohan125@example.com,Mumbai,2025-12-11
+126,Arjun Patil,arjun126@example.com,delhi,2024-05-29
+127,Ananya Deshmukh,ananya127@example.com,Nashik,2025-01-26
+128,harsh deshmukh,harsh128@example.com,  Nagpur ,2025-04-15
+129,Siddharth Kulkarni,siddharth129@example.com,KOLKATA,2024-12-19
+130,neha kulkarni,neha130@example.com,chennai,2025-01-28
+131, Karan Gupta ,karan131@example.com,bengaluru,2024-10-29
+132,Karan Kulkarni,karan132@example.com,Pune,2026-02-02
+133,Meera Joshi,meera133@example.com,ahmedabad,2024-07-13
+134,Vivaan Sharma,vivaan134@example.com,pune,2024-02-04
+135,Rohan Kulkarni,rohan135@example.com,  Bengaluru ,2024-05-15
+136,Priya Singh,priya136@example.com,kolkata,2024-09-20
+137,Meera Mehta,meera137@example.com,  Mumbai ,2024-05-24
+138,karan singh,karan138@example.com,Bengaluru,2024-01-15
+139, Priya Kulkarni ,priya139@example.com,  Ahmedabad ,2025-01-15
+140,Isha Iyer,isha140@example.com,pune,2024-08-14
+141,Siddharth Kulkarni,siddharth141@example.com,Hyderabad,2024-02-08
+142,Sneha Joshi,sneha142@example.com,KOLKATA,2025-01-14
+143, Pooja Reddy ,pooja143@example.com,AHMEDABAD,2025-11-01
+144,Riya Gupta,not-an-email,hyderabad,2024-08-10
+145, Priya Sharma ,priya145@example.com,bengaluru,2024-10-09
+146,sneha iyer,sneha146@example.com,MUMBAI,2025-09-03
+147,Arjun Joshi,arjun147@example.com,NASHIK,2026-02-22
+148,Isha Mehta,isha148@example.com,Nashik,2024-05-28
+149,ananya sharma,,PUNE,2025-08-25
+150,Diya Deshmukh,diya150@example.com,Hyderabad,2025-05-02
+28,diya sharma,diya28@example.com,  Pune ,2024-04-21
+116,Karan Joshi,karan116@example.com,AHMEDABAD,2024-10-09
+129,Siddharth Kulkarni,siddharth129@example.com,KOLKATA,2024-12-19
+57,Vivaan Joshi,vivaan57@example.com,  Hyderabad ,2024-06-27
+12,Siddharth Deshmukh,siddharth12@example.com,DELHI,2025-07-28

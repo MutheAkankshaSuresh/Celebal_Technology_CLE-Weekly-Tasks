@@ -1,0 +1,16 @@
+product_id,product_name,category,price
+P001,Laptop,Electronics,55000
+P002,Phone,Electronics,22000
+P003,Tablet,Electronics,18000
+P004,Headphones,Accessories,3000
+P005,Mouse,Accessories,800
+P006,Keyboard,Accessories,1500
+P007,Monitor,Electronics,12000
+P008,Smartwatch,Wearables,9000
+P009,Fitness Band,Wearables,3500
+P010,Printer,Office,8500
+P011,Webcam,Accessories,2500
+P012,Power Bank,Accessories,1800
+P013,Office Chair,Furniture,7500
+P014,Study Desk,Furniture,9500
+P015,Router,Networking,2200
