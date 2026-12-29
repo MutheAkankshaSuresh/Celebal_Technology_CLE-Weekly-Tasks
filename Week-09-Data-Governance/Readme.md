@@ -1,0 +1,65 @@
+-- Databricks notebook source
+-- MAGIC %md
+-- MAGIC # 08 Validation
+-- MAGIC Run as each persona. Be in **only one** project group at a time.
+
+-- COMMAND ----------
+
+-- MAGIC %python
+-- MAGIC def q(s): return spark.sql(s).collect()
+-- MAGIC
+-- MAGIC groups = ["grp_data_admins", "grp_data_engineers", "grp_data_analysts", "grp_auditors"]
+-- MAGIC mine = [g for g in groups if q(f"SELECT is_account_group_member('{g}')")[0][0]]
+-- MAGIC assert len(mine) == 1, f"Be in exactly one project group. Currently: {mine}"
+-- MAGIC role = mine[0]
+-- MAGIC print("Testing as", role)
+-- MAGIC results = []
+-- MAGIC
+-- MAGIC def check(name, test):
+-- MAGIC     try:
+-- MAGIC         results.append((name, "PASS" if test() else "FAIL", ""))
+-- MAGIC     except Exception as e:
+-- MAGIC         results.append((name, "ERROR", str(e)[:200]))
+-- MAGIC
+-- MAGIC def first(col, table):
+-- MAGIC     return q(f"SELECT {col} FROM retail_gov.{table} LIMIT 1")[0][0]
+-- MAGIC
+-- MAGIC def regions():
+-- MAGIC     return {r[0] for r in q("SELECT DISTINCT region FROM retail_gov.silver.customers")}
+-- MAGIC
+-- MAGIC everything = {"North", "South", "East", "West"}
+-- MAGIC if role == "grp_data_admins":
+-- MAGIC     check("sees all regions", lambda: regions() == everything)
+-- MAGIC     check("email is raw", lambda: "***" not in first("email", "silver.customers"))
+-- MAGIC     check("salary is visible", lambda: first("salary", "silver.employees") is not None)
+-- MAGIC     check("duplicates removed", lambda: q("SELECT count(*) - count(DISTINCT customer_id) FROM retail_gov.silver.customers")[0][0] == 0)
+-- MAGIC     check("no invalid amounts", lambda: q("SELECT count(*) FROM retail_gov.silver.orders WHERE amount <= 0")[0][0] == 0)
+-- MAGIC     check("6 column masks", lambda: q("SELECT count(*) FROM retail_gov.information_schema.column_masks")[0][0] == 6)
+-- MAGIC     check("4 row filters", lambda: q("SELECT count(*) FROM retail_gov.information_schema.row_filters")[0][0] == 4)
+-- MAGIC elif role == "grp_data_engineers":
+-- MAGIC     check("sees all regions", lambda: regions() == everything)
+-- MAGIC     check("email partly masked", lambda: "***@" in first("email", "silver.customers"))
+-- MAGIC     check("PAN hidden", lambda: first("pan_number", "silver.customers") == "XXXXXXXXXX")
+-- MAGIC     check("salary hidden", lambda: first("salary", "silver.employees") is None)
+-- MAGIC elif role == "grp_data_analysts":
+-- MAGIC     check("only North and West", lambda: regions() == {"North", "West"})
+-- MAGIC     check("email hidden", lambda: first("email", "silver.customers") == "***")
+-- MAGIC     check("phone hidden", lambda: first("phone", "silver.customers") == "***")
+-- MAGIC else:
+-- MAGIC     # Auditors have BROWSE only, so reading data must be refused
+-- MAGIC     try:
+-- MAGIC         regions()
+-- MAGIC         results.append(("silver read denied", "REVIEW", "Read succeeded. Check this account's other access."))
+-- MAGIC     except Exception as e:
+-- MAGIC         denied = "PERMISSION" in str(e).upper()
+-- MAGIC         results.append(("silver read denied", "PASS" if denied else "ERROR", str(e)[:200]))
+-- MAGIC
+-- MAGIC if role in ("grp_data_analysts", "grp_auditors"):
+-- MAGIC     try:
+-- MAGIC         q("SELECT * FROM retail_gov.bronze.customers LIMIT 1")
+-- MAGIC         results.append(("bronze access denied", "REVIEW", "Read succeeded. You may have access as catalog owner; confirm with a second user."))
+-- MAGIC     except Exception as e:
+-- MAGIC         denied = "PERMISSION" in str(e).upper()
+-- MAGIC         results.append(("bronze access denied", "PASS" if denied else "ERROR", str(e)[:200]))
+-- MAGIC
+-- MAGIC display(spark.createDataFrame(results, ["check", "status", "detail"]))
